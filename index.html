@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F5F3EE">
+<meta name="description" content="PlOW Studio 공간 상담·의뢰 접수 페이지. 공간 유형과 평수, 필요한 작업만 고르면 실시간 예상 견적과 의뢰서가 만들어지고, 버튼 한 번으로 접수됩니다.">
+<title>PlOW Studio 상담·의뢰 접수</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.css">
+<style>
+:root{
+  color-scheme: light;
+  --cream:#F5F3EE;
+  --paper:#FCFBF7;
+  --green:#384937;
+  --green-deep:#2C3A2E;
+  --sage:#5F7661;
+  --sage-soft:#EAEDE4;
+  --body:#434E46;
+  --mute:#8B9189;
+  --line:#DCDAD2;
+  --line-soft:#E9E6DD;
+  --field:#F6F4EE;
+  --white:#FFFFFF;
+  --warn:#8A5A34;
+  --shadow:0 1px 2px rgba(56,73,55,.04), 0 18px 40px -24px rgba(56,73,55,.22);
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+html,body{margin:0; padding:0}
+html{background:var(--cream)}
+body{
+  background:var(--cream);
+  color:var(--body);
+  font-family:Pretendard, -apple-system, "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+  font-size:15px; line-height:1.55; letter-spacing:-.01em;
+  -webkit-font-smoothing:antialiased;
+  font-feature-settings:"tnum" 0;
+  padding-bottom:calc(88px + env(safe-area-inset-bottom));
+}
+button{font:inherit; color:inherit; border:0; background:none; cursor:pointer; text-align:left}
+input,textarea{font:inherit; color:var(--green)}
+a{color:inherit; text-decoration:none}
+::selection{background:#CFD9CA}
+.num{font-variant-numeric:tabular-nums; font-feature-settings:"tnum" 1}
+
+/* ============ frame ============ */
+.frame{max-width:1140px; margin:0 auto; padding:0}
+.top{padding:calc(18px + env(safe-area-inset-top)) 0 0}
+.top-in{display:flex; align-items:flex-start; gap:14px; max-width:1140px; margin:0 auto; padding:0 20px}
+.brand{display:flex; align-items:center; gap:10px; min-width:0}
+.brand svg{display:block; height:40px; width:auto}
+.brand-sep{width:1px; height:26px; background:var(--line); flex:none}
+.brand-kk{font-size:9.5px; font-weight:700; letter-spacing:.16em; color:var(--sage); line-height:1.3}
+.brand-kk b{display:block; font-size:10px; letter-spacing:.06em; color:var(--body); font-weight:600}
+.top-meta{margin-left:auto; text-align:right; font-size:9.5px; font-weight:600; letter-spacing:.14em; color:var(--mute); line-height:1.5; white-space:nowrap; padding-top:3px}
+.top-meta b{display:block; color:var(--sage); font-weight:700}
+
+/* ============ hero ============ */
+.hero{max-width:1140px; margin:0 auto; padding:26px 20px 18px; position:relative}
+.hero > *{max-width:640px}
+.hero-arch{display:none}
+.hero .kick{font-size:10px; font-weight:700; letter-spacing:.2em; color:var(--sage); margin:0 0 10px}
+.hero h1{
+  margin:0; font-size:clamp(25px, 6.4vw, 36px); line-height:1.22; letter-spacing:-.038em;
+  font-weight:700; color:var(--green);
+}
+.hero h1 em{font-style:normal; color:var(--sage)}
+.hero p{margin:11px 0 0; font-size:13.5px; line-height:1.62; color:var(--body); max-width:44ch}
+.hero p b{font-weight:600; color:var(--green)}
+.hero-rule{max-width:1140px; margin:0 auto; padding:0 20px}
+.hero-rule i{display:block; height:1px; background:var(--line)}
+
+/* ============ layout ============ */
+.wrap{display:block; padding:18px 20px calc(30px + env(safe-area-inset-bottom))}
+.formcol{max-width:760px; margin:0 auto; min-width:0}
+.aside{max-width:760px; margin:8px auto 0; min-width:0}
+
+/* ============ section ============ */
+.sec{padding:22px 0 4px; border-top:1px solid var(--line); margin-top:22px}
+.sec:first-child{border-top:0; margin-top:0; padding-top:6px}
+.sec-h{display:flex; align-items:baseline; gap:9px; margin:0 0 5px}
+.sec-h .no{
+  font-size:10.5px; font-weight:700; letter-spacing:.1em; color:var(--sage);
+  border:1px solid var(--line); border-radius:5px; padding:2px 6px 1px; flex:none; line-height:1.3;
+}
+.sec-h h2{margin:0; font-size:15.5px; font-weight:700; letter-spacing:-.025em; color:var(--green)}
+.sec-h .tag{margin-left:auto; font-size:10px; font-weight:600; letter-spacing:.08em; color:var(--mute); white-space:nowrap}
+.sec-h .tag.must{color:var(--sage)}
+.sec-sub{margin:0 0 14px 0; font-size:12px; line-height:1.5; color:var(--mute); letter-spacing:-.005em}
+
+/* ============ type chips ============ */
+.types{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+.type{
+  display:flex; align-items:center; gap:10px; padding:13px 12px;
+  background:var(--paper); border:1px solid var(--line); border-radius:12px;
+  transition:border-color .16s, background .16s, box-shadow .16s; min-width:0;
+}
+.type svg{flex:none; width:22px; height:22px; stroke:var(--sage); fill:none; stroke-width:1.4; opacity:.9}
+.type span{font-size:13px; font-weight:600; color:var(--body); letter-spacing:-.02em; min-width:0}
+.type.on{background:#F1F4EE; border-color:var(--sage); box-shadow:inset 0 0 0 1px var(--sage)}
+.type.on span{color:var(--green); font-weight:700}
+.type.on svg{stroke:var(--green); opacity:1}
+
+/* ============ area ============ */
+.area-row{display:flex; align-items:center; gap:10px}
+.area-in{position:relative; flex:1 1 auto; min-width:0; max-width:260px}
+.area-in input{
+  width:100%; appearance:none; -webkit-appearance:none;
+  background:var(--paper); border:1px solid var(--line); border-radius:11px;
+  padding:13px 40px 13px 14px; font-size:22px; font-weight:700; letter-spacing:-.03em; color:var(--green);
+  text-align:right;
+}
+.area-in input:focus{outline:none; border-color:var(--sage); background:var(--white)}
+.area-in .un{position:absolute; right:12px; top:50%; transform:translateY(-50%); font-size:12.5px; font-weight:600; color:var(--mute); pointer-events:none}
+.area-in input::-webkit-outer-spin-button,.area-in input::-webkit-inner-spin-button{-webkit-appearance:none; margin:0}
+.quick{display:grid; grid-template-columns:repeat(5, 1fr); gap:6px; min-width:0; margin-top:8px}
+.qb{
+  padding:12px 4px; border-radius:9px; border:1px solid var(--line); background:var(--paper);
+  font-size:12px; font-weight:600; color:var(--body); letter-spacing:-.02em; white-space:nowrap; text-align:center;
+}
+.qb.on{background:var(--green); border-color:var(--green); color:var(--cream)}
+.qb.ghost{border-style:dashed; color:var(--sage)}
+
+.ruler{position:relative; margin:16px 0 4px; height:26px}
+.ruler .rline{position:absolute; left:0; right:0; top:5px; height:1px; background:var(--line)}
+.ruler .tick{position:absolute; top:5px; width:1px; height:5px; background:var(--line)}
+.ruler .tlab{position:absolute; top:11px; transform:translateX(-50%); font-size:9.5px; font-weight:600; color:var(--mute); letter-spacing:.02em; white-space:nowrap}
+.ruler .tlab.first{transform:none}
+.ruler .tlab.last{transform:translateX(-100%)}
+.ruler .mark{
+  position:absolute; top:0; width:11px; height:11px; border-radius:50%;
+  background:var(--paper); border:2px solid var(--sage); transform:translateX(-50%);
+  transition:left .18s ease; z-index:2;
+}
+.ruler .band{position:absolute; top:3px; left:0; height:5px; background:var(--sage-soft); border-radius:3px; z-index:1}
+.ruler-cap{margin:2px 0 18px; font-size:10.5px; color:var(--mute); letter-spacing:-.005em}
+.ruler-cap b{color:var(--sage); font-weight:600}
+
+/* ============ chips grid ============ */
+.opts{display:flex; flex-direction:column; gap:7px}
+.opt{
+  display:flex; align-items:center; gap:11px; width:100%;
+  background:var(--paper); border:1px solid var(--line); border-radius:12px; padding:12px 13px;
+  transition:border-color .16s, background .16s; min-width:0;
+}
+.opt .dot{width:15px; height:15px; border-radius:50%; border:1.5px solid #C7CBBD; flex:none; background:var(--white); transition:border .15s}
+.opt .txt{min-width:0}
+.opt .txt b{display:block; font-size:13.5px; font-weight:600; color:var(--green); letter-spacing:-.025em}
+.opt .txt small{display:block; font-size:10.5px; color:var(--mute); margin-top:2px; letter-spacing:-.005em; line-height:1.4; word-break:keep-all}
+.opt .price{margin-left:auto; text-align:right; flex:none; padding-left:8px}
+.opt .price b{display:block; font-size:12.5px; font-weight:700; color:var(--body); letter-spacing:-.02em}
+.opt .price small{display:block; font-size:10px; color:var(--mute); margin-top:2px}
+.opt.on{background:#F1F4EE; border-color:var(--sage)}
+.opt.on .txt b{color:var(--green)}
+.opt.on .dot{border-color:var(--sage); border-width:4.5px}
+.opt.on .price b{color:var(--green)}
+.opt .inc{display:none; margin-left:auto; font-size:10px; font-weight:700; letter-spacing:.04em; color:var(--sage); background:var(--sage-soft); border-radius:5px; padding:3px 6px; flex:none}
+.opt.included .inc{display:block}
+.opt.included .price{display:none}
+.opt.included .dot{border-style:dashed; border-color:var(--sage); opacity:.6}
+
+.hint-line{margin:10px 2px 0; font-size:10.5px; line-height:1.55; color:var(--mute); letter-spacing:-.005em}
+.hint-line b{color:var(--sage); font-weight:600}
+
+.grp{margin:16px 0 8px; display:flex; align-items:baseline; gap:7px}
+.grp:first-child{margin-top:0}
+.grp h3{margin:0; font-size:11px; font-weight:700; letter-spacing:.1em; color:var(--sage)}
+.grp span{margin-left:auto; font-size:10px; color:var(--mute); font-weight:600; letter-spacing:.04em}
+
+/* toggle */
+.toggle-row{
+  display:flex; align-items:center; gap:12px; width:100%;
+  background:var(--paper); border:1px dashed var(--line); border-radius:12px; padding:12px 13px; margin-top:7px;
+}
+.toggle-row .txt b{display:block; font-size:13px; font-weight:600; color:var(--green); letter-spacing:-.025em}
+.toggle-row .txt small{display:block; font-size:10.5px; color:var(--mute); margin-top:2px}
+.toggle-row .price{margin-left:auto; text-align:right; flex:none; font-size:12px; font-weight:700; color:var(--body)}
+.toggle-row .price small{display:block; font-size:10px; font-weight:600; color:var(--mute); margin-top:2px}
+.sw{width:42px; height:25px; border-radius:99px; background:#D9D7CC; position:relative; flex:none; transition:background .18s; margin-left:auto}
+.sw::after{content:""; position:absolute; top:3px; left:3px; width:19px; height:19px; border-radius:50%; background:#fff; box-shadow:0 1px 2px rgba(0,0,0,.16); transition:transform .18s}
+.toggle-row.on{border-style:solid; border-color:var(--sage); background:#F1F4EE}
+.toggle-row.on .sw{background:var(--sage)}
+.toggle-row.on .sw::after{transform:translateX(17px)}
+
+/* ============ quote ============ */
+.quote{margin:18px 0 0; background:var(--paper); border:1px solid var(--line); border-top:2px solid var(--green); border-radius:4px 4px 12px 12px; padding:15px 15px 14px}
+.quote .qh{display:flex; align-items:baseline; gap:8px; margin:0 0 10px}
+.quote .qh h3{margin:0; font-size:10.5px; font-weight:700; letter-spacing:.14em; color:var(--green)}
+.quote .qh span{margin-left:auto; font-size:9.5px; font-weight:600; letter-spacing:.1em; color:var(--mute)}
+.qlist{display:flex; flex-direction:column; gap:5px; min-height:18px}
+.qrow{display:flex; align-items:baseline; gap:10px; font-size:12px; letter-spacing:-.01em}
+.qrow .n{color:var(--body); min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.qrow .n i{font-style:normal; color:var(--mute); font-size:10.5px; margin-left:4px}
+.qrow .v{margin-left:auto; font-weight:600; color:var(--green); white-space:nowrap}
+.qempty{font-size:11.5px; color:var(--mute)}
+.qtotal{display:flex; align-items:flex-end; gap:8px; margin-top:11px; padding-top:11px; border-top:1px dashed var(--line)}
+.qtotal .lead{font-size:10.5px; font-weight:700; letter-spacing:.1em; color:var(--sage); padding-bottom:3px}
+.qtotal .vg{margin-left:auto; display:flex; align-items:baseline; gap:4px}
+.qtotal .approx{font-size:11px; font-weight:600; color:var(--sage); letter-spacing:.02em}
+.qtotal .v{font-size:28px; font-weight:700; color:var(--green); letter-spacing:-.045em; line-height:1; }
+.qtotal .won{font-size:12px; font-weight:600; color:var(--body)}
+.qnote{margin:9px 0 0; font-size:10.5px; line-height:1.5; color:var(--mute); letter-spacing:-.005em}
+.qwarn{display:none; margin:9px 0 0; padding:8px 10px; border-radius:8px; background:#F7EFE7; color:var(--warn); font-size:10.5px; line-height:1.45; font-weight:500}
+.qwarn.on{display:block}
+.pop{animation:pop .3s ease}
+@keyframes pop{0%{transform:scale(1)}45%{transform:scale(1.035)}100%{transform:scale(1)}}
+
+/* ============ moods ============ */
+.moods{display:grid; grid-template-columns:1fr; gap:8px}
+.mood{
+  display:flex; align-items:center; gap:12px; padding:12px; width:100%;
+  background:var(--paper); border:1px solid var(--line); border-radius:12px; min-width:0;
+  transition:border-color .16s, background .16s;
+}
+.sw2{display:flex; gap:0; flex:none; border-radius:6px; overflow:hidden; box-shadow:inset 0 0 0 1px rgba(56,73,55,.08)}
+.sw2 i{display:block; width:12px; height:34px}
+.mood .txt{min-width:0}
+.mood .txt b{display:block; font-size:13px; font-weight:600; color:var(--green); letter-spacing:-.025em}
+.mood .txt small{display:block; font-size:10.5px; color:var(--mute); margin-top:2px; letter-spacing:-.005em}
+.mood .chk{
+  margin-left:auto; flex:none; width:17px; height:17px; border-radius:50%; border:1.5px solid #C7CBBD;
+  position:relative;
+}
+.mood.on{border-color:var(--sage); background:#F1F4EE}
+.mood.on .chk{border-color:var(--sage); background:var(--sage)}
+.mood.on .chk::after{content:""; position:absolute; left:5px; top:2.4px; width:5px; height:8.5px; border-right:1.6px solid #fff; border-bottom:1.6px solid #fff; transform:rotate(40deg)}
+
+/* ============ fields ============ */
+.fields{display:grid; grid-template-columns:1fr; gap:12px}
+.f{display:block; min-width:0}
+.f > span{display:block; font-size:10.5px; font-weight:700; letter-spacing:.05em; color:var(--sage); margin:0 0 5px 1px}
+.f > span i{font-style:normal; color:var(--mute); font-weight:600; letter-spacing:0; margin-left:4px}
+.f input,.f textarea{
+  width:100%; appearance:none; -webkit-appearance:none;
+  background:var(--paper); border:1px solid var(--line); border-radius:11px;
+  padding:11px 12px; font-size:14px; font-weight:500; color:var(--green); letter-spacing:-.015em;
+}
+.f textarea{min-height:76px; resize:vertical; line-height:1.55}
+.f input::placeholder,.f textarea::placeholder{color:#B3B6AC; font-weight:400}
+.f input:focus,.f textarea:focus{outline:none; border-color:var(--sage); background:var(--white)}
+.f2{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+
+/* ============ result ============ */
+.res{margin-top:14px; background:var(--paper); border:1px solid var(--line); border-radius:14px; overflow:hidden}
+.res-h{display:flex; align-items:center; gap:8px; padding:13px 15px; border-bottom:1px solid var(--line-soft)}
+.res-h .ic{width:22px; height:22px; border-radius:6px; background:var(--sage-soft); display:grid; place-items:center; flex:none}
+.res-h .ic svg{width:12px; height:12px; stroke:var(--sage); fill:none; stroke-width:1.8}
+.res-h h3{margin:0; font-size:12.5px; font-weight:700; letter-spacing:-.02em; color:var(--green)}
+.res-h .st{margin-left:auto; font-size:9.5px; font-weight:600; letter-spacing:.06em; color:var(--mute); white-space:nowrap}
+.res-body{padding:13px 15px 15px}
+#sheetText{
+  display:block; width:100%; margin:0;
+  font-family:Pretendard, -apple-system, "Noto Sans KR", sans-serif;
+  font-size:11.5px; line-height:1.72; letter-spacing:-.005em; color:var(--body);
+  background:var(--cream); border:1px solid var(--line-soft); border-radius:9px;
+  padding:12px 12px; white-space:pre-wrap; word-break:break-word;
+  max-height:290px; overflow:auto; -webkit-overflow-scrolling:touch;
+  user-select:text; -webkit-user-select:text;
+}
+.acts{display:flex; flex-direction:column; gap:7px; margin-top:11px}
+.act{
+  display:flex; align-items:center; gap:11px; width:100%; padding:13px 14px; border-radius:11px;
+  border:1px solid transparent; font-size:13.5px; font-weight:700; letter-spacing:-.025em;
+}
+.act .em{font-size:15px; line-height:1; flex:none}
+.act .sub{display:block; font-size:10px; font-weight:500; letter-spacing:-.005em; opacity:.7; margin-top:2px}
+.act.primary{background:var(--green); color:var(--cream); box-shadow:0 6px 16px -8px rgba(56,73,55,.55)}
+.act.primary .sub{opacity:.72}
+.act.line{background:var(--paper); border-color:var(--line); color:var(--green)}
+.act.line .sub{color:var(--mute); opacity:1}
+.act:active{transform:translateY(1px)}
+.res-foot{margin:10px 1px 0; font-size:10px; color:var(--mute); line-height:1.5}
+.res-foot b{color:var(--sage); font-weight:600}
+.res.ready .res-h .st{color:var(--sage)}
+
+/* ============ aside quote (desktop) ============ */
+.brand-card{display:none}
+.contact{margin:16px 0 0; padding:15px; border-radius:12px; background:var(--paper); border:1px solid var(--line)}
+.contact h4{margin:0 0 9px; font-size:9.5px; font-weight:700; letter-spacing:.16em; color:var(--sage)}
+.contact ul{margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:6px}
+.contact li{font-size:11.5px; color:var(--body); letter-spacing:-.005em; display:flex; gap:8px; min-width:0}
+.contact li span{color:var(--mute); min-width:52px; flex:none; font-size:10.5px; padding-top:1px}
+.contact li a{text-decoration:underline; text-decoration-color:var(--line); text-underline-offset:3px}
+.contact li b{font-weight:600; color:var(--green); overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+
+/* ============ bottom bar ============ */
+.bbar{
+  position:fixed; left:0; right:0; bottom:0; z-index:40;
+  background:rgba(245,243,238,.94); backdrop-filter:blur(14px) saturate(1.1);
+  border-top:1px solid var(--line);
+  padding:9px 16px calc(9px + env(safe-area-inset-bottom));
+  display:flex; align-items:center; gap:12px;
+}
+.bbar .amt{min-width:0}
+.bbar .amt .k{font-size:9px; font-weight:700; letter-spacing:.12em; color:var(--mute)}
+.bbar .amt .v{font-size:17px; font-weight:700; color:var(--green); letter-spacing:-.035em; line-height:1.2; white-space:nowrap}
+.bbar .amt .v .w{font-size:10.5px; font-weight:600; color:var(--body); margin-left:2px}
+.bbar .cta{
+  margin-left:auto; padding:13px 17px; border-radius:11px; background:var(--green); color:var(--cream);
+  font-size:13px; font-weight:700; letter-spacing:-.02em; white-space:nowrap; box-shadow:0 4px 12px -4px rgba(56,73,55,.5);
+}
+
+.toast{
+  position:fixed; left:50%; bottom:calc(96px + env(safe-area-inset-bottom)); transform:translate(-50%,10px);
+  background:rgba(44,58,46,.96); color:var(--cream); font-size:12px; font-weight:600; letter-spacing:-.01em;
+  padding:11px 16px; border-radius:999px; opacity:0; pointer-events:none; transition:opacity .2s, transform .2s; z-index:60;
+  max-width:88vw; text-align:center; line-height:1.45;
+}
+.toast.on{opacity:1; transform:translate(-50%,0)}
+
+/* ============ auto send ============ */
+.act .lb{min-width:0; display:block}
+.act .lb > span{display:block}
+.act[disabled]{cursor:default}
+.act.primary[disabled]{background:var(--green-deep); color:var(--cream); box-shadow:none}
+.act .spinner{
+  width:14px; height:14px; border-radius:50%; display:block; margin:0 auto;
+  border:2px solid currentColor; border-top-color:transparent; opacity:.85;
+  animation:spin .7s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.sendnote{
+  display:none; margin:11px 0 0; padding:10px 12px; border-radius:10px;
+  border:1px solid var(--line); background:var(--cream);
+  font-size:11.5px; line-height:1.6; letter-spacing:-.005em; color:var(--body);
+}
+.sendnote.on{display:block}
+.sendnote b{display:block; font-size:12px; font-weight:700; letter-spacing:-.02em; margin:0 0 1px}
+.sendnote .alt{display:block; margin-top:5px; font-size:10.5px; color:var(--mute); line-height:1.5}
+.sendnote.ok{background:var(--sage-soft); border-color:#CFD9CA}
+.sendnote.ok b{color:var(--green)}
+.sendnote.err{background:#F7EFE7; border-color:#EBDDCE; color:var(--warn)}
+.sendnote.err b{color:var(--warn)}
+.sendnote.sending{background:var(--paper); color:var(--sage)}
+.sendnote.sending b{color:var(--sage)}
+
+.foot{max-width:1140px; margin:26px auto 0; padding:18px 20px 8px; border-top:1px solid var(--line)}
+.foot .fl{display:flex; align-items:center; gap:9px; flex-wrap:wrap}
+.foot .fl svg{height:22px; width:auto; flex:none}
+.foot .fl b{font-size:11px; font-weight:700; letter-spacing:.06em; color:var(--green)}
+.foot p{margin:8px 0 0; font-size:10px; line-height:1.65; color:var(--mute); letter-spacing:0}
+.foot p b{color:var(--sage); font-weight:600}
+
+/* ============ wide ============ */
+@media (min-width:1000px){
+  body{padding-bottom:0}
+  .top{padding:28px 0 0}
+  .top-in{padding:0 28px}
+  .hero{padding:34px 28px 22px}
+  .hero-arch{display:block; position:absolute; right:28px; top:6px; width:212px; height:auto; opacity:.55; pointer-events:none}
+  .hero-rule{padding:0 28px}
+  .wrap{
+    display:grid; grid-template-columns:minmax(0,1fr) 348px; gap:34px; align-items:start;
+    max-width:1140px; margin:0 auto; padding:22px 28px 40px;
+  }
+  .formcol{max-width:none; margin:0}
+  .aside{max-width:none; margin:0; position:sticky; top:22px}
+  .foot{max-width:none; padding:24px 28px 40px; margin-top:34px}
+  .sec{padding-top:26px; margin-top:26px}
+  .types{grid-template-columns:1fr 1fr 1fr 1fr}
+  .moods{grid-template-columns:1fr 1fr}
+  .fields{grid-template-columns:1fr}
+  .bbar{display:none}
+  body{padding-bottom:0}
+  .res{margin-top:0}
+  .brand-card{display:block; margin-bottom:12px; padding:16px 16px 15px; border:1px solid var(--line); border-radius:14px; background:var(--paper)}
+  .brand-card .bt{font-size:9.5px; font-weight:700; letter-spacing:.16em; color:var(--sage); margin:0 0 7px}
+  .brand-card p{margin:0; font-size:11.5px; line-height:1.65; color:var(--body)}
+  .brand-card p b{color:var(--green); font-weight:600}
+  .contact{margin-top:12px}
+}
+@media (min-width:1240px){
+  .moods{grid-template-columns:1fr 1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none !important; animation:none !important}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= top ================= -->
+<div class="top">
+  <div class="top-in">
+    <div class="brand">
+      <svg viewBox="0 0 186 58" role="img" aria-label="PlOW Studio">
+        <!-- wordmark -->
+        <g fill="none" stroke="#384937" stroke-width="2.6" stroke-linecap="butt" stroke-linejoin="miter">
+          <path d="M6 32 V8 H16.5 A6.5 6.5 0 0 1 16.5 21 H6"/>
+          <path d="M33 0 V29.5 Q33 32 35.6 32 H38.6"/>
+          <circle cx="53" cy="20" r="9.7"/>
+          <path d="M70 8 L77 32 L84 14 L91 32 L98 8"/>
+        </g>
+        <text x="6" y="49.5" font-family="Pretendard, system-ui, sans-serif" font-size="7.4" font-weight="600" letter-spacing="5.4" fill="#5F7661">STUDIO</text>
+        <!-- arch motif -->
+        <g fill="none" stroke="#5F7661" stroke-linecap="butt">
+          <path d="M128 54 V26 A17 17 0 0 1 162 26 V54" stroke-width="2" opacity=".45"/>
+          <path d="M135 54 V27 A10 10 0 0 1 155 27 V54" stroke-width="2" opacity=".7"/>
+          <path d="M141.5 54 V28 A3.5 3.5 0 0 1 148.5 28 V54" stroke-width="2" opacity="1"/>
+        </g>
+      </svg>
+      <div class="brand-sep"></div>
+      <div class="brand-kk">SPACE DESIGN<b>상담 · 의뢰 접수</b></div>
+    </div>
+    <div class="top-meta">CLIENT INTAKE<b>No. 01</b></div>
+  </div>
+</div>
+
+<div class="hero">
+  <p class="kick">PLOW STUDIO · CLIENT INTAKE SHEET</p>
+  <h1>공간을 <em>미리 그려보는</em><br>상담 의뢰서</h1>
+  <svg class="hero-arch" viewBox="0 0 200 236" aria-hidden="true">
+    <g fill="none" stroke="#5F7661" stroke-linecap="butt">
+      <path d="M6 230 V96 A94 94 0 0 1 194 96 V230" stroke-width="1.2" opacity=".45"/>
+      <path d="M34 230 V98 A66 66 0 0 1 166 98 V230" stroke-width="1.2" opacity=".6"/>
+      <path d="M62 230 V100 A38 38 0 0 1 138 100 V230" stroke-width="1.2" opacity=".8"/>
+      <path d="M90 230 V102 A10 10 0 0 1 110 102 V230" stroke-width="1.6" opacity="1"/>
+    </g>
+  </svg>
+  <p>공간 유형과 평수, 필요한 작업만 골라 주세요. <b>실시간 예상 견적</b>과 함께 정리된 의뢰서가 만들어집니다. 복사해서 오픈채팅에 붙여넣기만 하시면 상담이 시작돼요.</p>
+</div>
+<div class="hero-rule"><i></i></div>
+
+<div class="wrap">
+<div class="formcol">
+
+  <!-- 01 -->
+  <section class="sec">
+    <div class="sec-h"><span class="no">01</span><h2>공간 유형</h2><span class="tag must">필수</span></div>
+    <p class="sec-sub">어떤 공간을 준비하고 계신가요?</p>
+    <div class="types" id="types">
+      <button class="type" data-type="cafe" aria-pressed="false">
+        <svg viewBox="0 0 24 24"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9Z"/><path d="M16 10h2.5a2.5 2.5 0 0 1 0 5H16"/><path d="M4 21h13"/></svg>
+        <span>카페 · F&amp;B</span>
+      </button>
+      <button class="type" data-type="retail" aria-pressed="false">
+        <svg viewBox="0 0 24 24"><path d="M3 9V6h18v3"/><path d="M5 9v11h14V9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M9.5 20v-5h5v5"/></svg>
+        <span>상업 · 쇼룸</span>
+      </button>
+      <button class="type" data-type="home" aria-pressed="false">
+        <svg viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9H4v-9Z"/><path d="M10 20v-6h4v6"/></svg>
+        <span>주거 · 아파트</span>
+      </button>
+      <button class="type" data-type="office" aria-pressed="false">
+        <svg viewBox="0 0 24 24"><path d="M3 20h18"/><path d="M5 20V9h9v11"/><path d="M14 13h5v7"/><path d="M8 12h3M8 15.5h3"/></svg>
+        <span>사무실 · 기타</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- 02 -->
+  <section class="sec">
+    <div class="sec-h"><span class="no">02</span><h2>평수 &amp; 실측 자료</h2><span class="tag">필수</span></div>
+    <p class="sec-sub">대략적인 평수면 충분해요. 10평 이하는 기본 단가가 적용됩니다.</p>
+
+    <div class="area-row">
+      <div class="area-in">
+        <input id="area" class="num" type="text" inputmode="decimal" value="15" aria-label="평수" autocomplete="off">
+        <span class="un">평</span>
+      </div>
+    </div>
+    <div class="quick" id="quick">
+      <button class="qb" data-area="10">10평</button>
+      <button class="qb" data-area="15">15평</button>
+      <button class="qb" data-area="20">20평</button>
+      <button class="qb" data-area="30">30평</button>
+      <button class="qb ghost" id="qbManual">직접 입력</button>
+    </div>
+
+    <div class="ruler" id="ruler" aria-hidden="true">
+      <div class="rline"></div>
+      <div class="band" id="rband"></div>
+      <div class="tick" style="left:0"></div>
+      <div class="tick" style="left:25%"></div>
+      <div class="tick" style="left:50%"></div>
+      <div class="tick" style="left:75%"></div>
+      <div class="tick" style="left:100%"></div>
+      <div class="tlab first" style="left:0">0</div>
+      <div class="tlab" style="left:25%">10</div>
+      <div class="tlab" style="left:50%">20</div>
+      <div class="tlab" style="left:75%">30</div>
+      <div class="tlab last" style="left:100%">40평</div>
+      <div class="mark" id="rmark" style="left:37.5%"></div>
+    </div>
+    <p class="ruler-cap">표시 구간 <b>10평 이하 = 기본가</b> · 11평부터 평당 단가로 계산돼요.</p>
+
+    <div class="grp"><h3>실측 자료</h3></div>
+    <div class="opts" id="docs">
+      <button class="opt" data-doc="plan" aria-pressed="false">
+        <span class="dot"></span>
+        <span class="txt"><b>건축도면 있음</b><small>기존 도면·PDF 보유</small></span>
+      </button>
+      <button class="opt" data-doc="sketch" aria-pressed="false">
+        <span class="dot"></span>
+        <span class="txt"><b>실측 · 손스케치 있음</b><small>직접 잰 치수나 스케치 보유</small></span>
+      </button>
+      <button class="opt" data-doc="none" aria-pressed="false">
+        <span class="dot"></span>
+        <span class="txt"><b>실측 전 · 상담 필요</b><small>현장 실측부터 함께 진행</small></span>
+      </button>
+    </div>
+  </section>
+
+  <!-- 03 -->
+  <section class="sec">
+    <div class="sec-h"><span class="no">03</span><h2>필요한 작업</h2><span class="tag">복수 선택</span></div>
+    <p class="sec-sub">정찰제 단가로 바로 계산돼요. 필요한 항목만 골라 주세요.</p>
+
+    <div class="grp"><h3>도면 · 3D</h3><span>1개 선택 · 선택 안 함 가능</span></div>
+    <div class="opts" id="services">
+      <button class="opt" data-svc="2d" aria-pressed="false">
+        <span class="dot"></span>
+        <span class="txt"><b>2D 도면</b><small>평면도 · 천장도 · 입면도 2장 · 수정 2회</small></span>
+        <span class="price"><b>평당 25,000원</b><small>10평 이하 200,000원</small></span>
+      </button>
+      <button class="opt" data-svc="3d" aria-pressed="false">
+        <span class="dot"></span>
+        <span class="txt"><b>3D 모델링</b><small>3D 구현 + 공간별 렌더 5~8장 · 수정 2회</small></span>
+        <span class="price"><b>평당 33,000원</b><small>10평 이하 280,000원</small></span>
+      </button>
+      <button class="opt" data-svc="pkg" aria-pressed="false">
+        <span class="dot"></span>
+        <span class="txt"><b>2D + 3D 패키지</b><small>도면 + 3D 렌더를 함께 · 가장 많이 선택</small></span>
+        <span class="price"><b>평당 38,000원</b><small>10평 이하 330,000원</small></span>
+      </button>
+    </div>
+
+    <button class="toggle-row" id="design" aria-pressed="false">
+      <span class="sw"></span>
+      <span class="txt"><b>+ 디자인 제안</b><small>공간 디자인·마감재 제안을 함께</small></span>
+      <span class="price">+8,000원<small>10평 이하 +80,000원</small></span>
+    </button>
+
+    <div class="grp"><h3>반셀프 매니징</h3><span>선택 사항</span></div>
+    <div class="opts" id="steps">
+      <button class="opt" data-step="1" aria-pressed="false">
+        <span class="dot"></span>
+        <span class="txt"><b>STEP 1 · 도면·공정 설계</b><small>2D 도면 + 표준 공정표</small></span>
+        <span class="price"><b>150,000원</b><small>정액</small></span>
+        <span class="inc">포함</span>
+      </button>
+      <button class="opt" data-step="2" aria-pressed="false">
+        <span class="dot"></span>
+        <span class="txt"><b>STEP 2 · 공정별 업체 매칭</b><small>단계별 반장님 · 업체 연결</small></span>
+        <span class="price"><b>200,000원</b><small>정액</small></span>
+        <span class="inc">포함</span>
+      </button>
+      <button class="opt" data-step="3" aria-pressed="false">
+        <span class="dot"></span>
+        <span class="txt"><b>STEP 3 · 풀 매니저</b><small>STEP 1·2 + 핵심 감리 4회</small></span>
+        <span class="price"><b>1,200,000원</b><small>20평 이하 기준</small></span>
+      </button>
+    </div>
+    <p class="hint-line">STEP 3은 20평을 넘으면 평당 <b>+40,000원</b>이 더해지고, 2D 도면·공정표·업체 매칭·핵심 감리 4회가 모두 포함돼요.</p>
+
+    <div class="quote" id="quote">
+      <div class="qh"><h3>실시간 예상 견적</h3><span>ESTIMATE</span></div>
+      <div class="qlist" id="qlist"><p class="qempty">필요한 작업을 고르시면 바로 계산돼요.</p></div>
+      <div class="qtotal" id="qtot"><span class="lead">합계</span><span class="vg"><span class="approx">약</span><span class="v num" id="qtotal">—</span><span class="won" id="qwon">원</span></span></div>
+      <p class="qnote">최종 견적은 자료 확인 후 확정 안내드려요. 부가세는 별도입니다.</p>
+      <p class="qwarn" id="qwarn">STEP 3에는 2D 도면이 포함되어 있어, 2D 도면을 따로 고르시면 비용이 일부 겹칠 수 있어요. 3D나 패키지를 고르시면 더 자연스러워요.</p>
+    </div>
+  </section>
+
+  <!-- 04 -->
+  <section class="sec">
+    <div class="sec-h"><span class="no">04</span><h2>원하는 공간 무드</h2><span class="tag">복수 선택</span></div>
+    <p class="sec-sub">끌리는 분위기를 모두 골라 주세요. 겹쳐도 괜찮아요.</p>
+    <div class="moods" id="moods">
+      <button class="mood" data-mood="deep" aria-pressed="false">
+        <span class="sw2"><i style="background:#384937"></i><i style="background:#6B5B45"></i><i style="background:#C9C2B2"></i></span>
+        <span class="txt"><b>딥그린 &amp; 우드</b><small>내추럴 · 차분한</small></span>
+        <span class="chk"></span>
+      </button>
+      <button class="mood" data-mood="warm" aria-pressed="false">
+        <span class="sw2"><i style="background:#F0EAE0"></i><i style="background:#DCCFB8"></i><i style="background:#B9A88C"></i></span>
+        <span class="txt"><b>웜 아이보리 &amp; 샌드</b><small>미니멀 · 따뜻한</small></span>
+        <span class="chk"></span>
+      </button>
+      <button class="mood" data-mood="stone" aria-pressed="false">
+        <span class="sw2"><i style="background:#8A8F8B"></i><i style="background:#C6C8C4"></i><i style="background:#3E4340"></i></span>
+        <span class="txt"><b>스톤 &amp; 모노톤</b><small>시크 · 모던한</small></span>
+        <span class="chk"></span>
+      </button>
+      <button class="mood" data-mood="vintage" aria-pressed="false">
+        <span class="sw2"><i style="background:#A5654A"></i><i style="background:#C9A227"></i><i style="background:#5C7370"></i></span>
+        <span class="txt"><b>빈티지 &amp; 믹스</b><small>개성 있는 · 레트로</small></span>
+        <span class="chk"></span>
+      </button>
+    </div>
+  </section>
+
+  <!-- 05 -->
+  <section class="sec">
+    <div class="sec-h"><span class="no">05</span><h2>희망 일정 &amp; 고객 정보</h2><span class="tag">연락처 필수</span></div>
+    <p class="sec-sub">연락 가능한 번호를 남겨 주시면 1~2일 안에 순서대로 답 드려요.</p>
+    <div class="fields">
+      <label class="f"><span>희망 착수 · 오픈 시기</span>
+        <input id="fWhen" type="text" placeholder="예) 2027년 3월 오픈 희망 / 가능한 빨리" autocomplete="off">
+      </label>
+      <div class="f2">
+        <label class="f"><span>성함 · 매장명</span>
+          <input id="fName" type="text" placeholder="예) 김민지 / 카페 모먼트" autocomplete="off">
+        </label>
+        <label class="f"><span>연락처 <i>필수</i></span>
+          <input id="fPhone" type="tel" inputmode="tel" placeholder="010-0000-0000" autocomplete="off">
+        </label>
+      </div>
+      <label class="f"><span>참고 메모 <i>선택</i></span>
+        <textarea id="fMemo" placeholder="예) 20평 카페, 창가 좌석 위주로. 예산은 3천만 원 정도 생각하고 있어요."></textarea>
+      </label>
+    </div>
+  </section>
+
+  <p class="res-foot" style="margin-top:18px">입력하신 내용은 <b>상담 접수용</b>으로만 쓰여요. 전송 버튼을 누르면 <b>plow_@naver.com</b>으로 전달되고, 이 페이지에는 저장되지 않습니다.</p>
+</div>
+
+<!-- ================= aside / result ================= -->
+<aside class="aside">
+  <div class="brand-card">
+    <p class="bt">HOW IT WORKS</p>
+    <p>01~05를 채우면 아래 <b>의뢰서</b>가 실시간으로 정리됩니다. <b>복사</b>해서 카카오톡 오픈채팅에 붙여넣거나, <b>이메일</b>로 바로 보내 주세요.</p>
+  </div>
+
+  <div class="res" id="result">
+    <div class="res-h">
+      <span class="ic"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7"/></svg></span>
+      <h3>[PlOW Studio 상담 의뢰서]</h3>
+      <span class="st" id="resState">작성 중</span>
+    </div>
+    <div class="res-body">
+      <pre id="sheetText"></pre>
+      <div class="acts">
+        <button class="act primary" id="btnSend" type="button">
+          <span class="em" id="sendEm">✉️</span>
+          <span class="lb"><span id="sendTitle">의뢰서 바로 전송하기</span><span class="sub" id="sendSub">이메일 자동 접수 · plow_@naver.com</span></span>
+        </button>
+        <button class="act line" id="btnCopy">
+          <span class="em">📋</span>
+          <span>의뢰서 내용 복사하기<span class="sub">오픈채팅방에 그대로 붙여넣기</span></span>
+        </button>
+        <a class="act line" href="https://open.kakao.com/o/sS0gjr1i" target="_blank" rel="noopener">
+          <span class="em">💬</span>
+          <span>카카오톡 오픈채팅으로 상담하기<span class="sub">open.kakao.com/o/sS0gjr1i</span></span>
+        </a>
+      </div>
+      <p class="sendnote" id="sendNote" role="status" aria-live="polite"></p>
+      <p class="res-foot"><b>의뢰서 바로 전송하기</b>를 누르면 입력하신 내용이 <b>plow_@naver.com</b>으로 접수돼요. 복사가 안 되면 <b>의뢰서를 길게 눌러</b> 직접 복사하실 수 있습니다.</p>
+    </div>
+  </div>
+
+  <div class="contact">
+    <h4>CONTACT</h4>
+    <ul>
+      <li><span>오픈채팅</span><a href="https://open.kakao.com/o/sS0gjr1i" target="_blank" rel="noopener"><b>open.kakao.com/o/sS0gjr1i</b></a></li>
+      <li><span>이메일</span><a href="mailto:plow_@naver.com"><b>plow_@naver.com</b></a></li>
+      <li><span>블로그</span><a href="https://blog.naver.com/plow_studio" target="_blank" rel="noopener"><b>blog.naver.com/plow_studio</b></a></li>
+      <li><span>인스타</span><a href="https://www.instagram.com/p1ow_studio" target="_blank" rel="noopener"><b>@p1ow_studio</b></a></li>
+    </ul>
+  </div>
+</aside>
+</div>
+
+<footer class="foot">
+  <div class="fl">
+    <svg viewBox="0 0 186 58" aria-hidden="true">
+      <g fill="none" stroke="#5F7661" stroke-width="2.6" stroke-linejoin="miter">
+        <path d="M6 32 V8 H16.5 A6.5 6.5 0 0 1 16.5 21 H6"/>
+        <path d="M33 0 V29.5 Q33 32 35.6 32 H38.6"/>
+        <circle cx="53" cy="20" r="9.7"/>
+        <path d="M70 8 L77 32 L84 14 L91 32 L98 8"/>
+      </g>
+      <text x="6" y="49.5" font-family="Pretendard, system-ui, sans-serif" font-size="7.4" font-weight="600" letter-spacing="5.4" fill="#5F7661">STUDIO</text>
+    </svg>
+    <b>PlOW Studio · 조실장</b>
+  </div>
+  <p>정찰제 도면·3D 설계 · 반셀프 매니징 · 경기도 평택시<br>
+  이 페이지는 상담 접수용이며, 전송 시 입력값이 plow_@naver.com으로 전달됩니다.</p>
+</footer>
+
+<!-- ================= bottom bar ================= -->
+<div class="bbar">
+  <div class="amt">
+    <div class="k">예상 견적</div>
+    <div class="v"><span class="lw" id="barLead">약 </span><span id="barTotal" class="num">옵션 선택 전</span><span class="w" id="barWon" style="display:none">원</span></div>
+  </div>
+  <button class="cta" id="btnMake">의뢰서 만들기</button>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  var PRICE = {
+    "2d":  {name:"2D 도면",        rate:25000, base:200000},
+    "3d":  {name:"3D 모델링",       rate:33000, base:280000},
+    "pkg": {name:"2D + 3D 패키지",  rate:38000, base:330000}
+  };
+  var DESIGN = {rate:8000, base:80000};
+  var STEP = {
+    1:{name:"STEP 1 · 도면·공정 설계", note:"2D 도면 + 표준 공정표", fixed:150000},
+    2:{name:"STEP 2 · 공정별 업체 매칭", note:"단계별 반장님·업체 연결", fixed:200000},
+    3:{name:"STEP 3 · 풀 매니저", note:"핵심 공정 감리 4회 포함", base:1200000, over:40000, limit:20}
+  };
+  var TYPE = {cafe:"카페 · F&B", retail:"상업 · 쇼룸", home:"주거 · 아파트", office:"사무실 · 기타"};
+  var DOC  = {plan:"건축도면 있음", sketch:"실측 · 손스케치 있음", none:"실측 전 · 상담 필요"};
+  var MOOD = {
+    deep:"딥그린 & 우드 (내추럴·차분한)",
+    warm:"웜 아이보리 & 샌드 (미니멀·따뜻한)",
+    stone:"스톤 & 모노톤 (시크·모던한)",
+    vintage:"빈티지 & 믹스 (개성 있는·레트로)"
+  };
+
+  var S = {
+    type:"", area:15, doc:"", svc:"", design:false,
+    steps:{"1":false,"2":false,"3":false},
+    moods:[], when:"", name:"", phone:"", memo:""
+  };
+  var $ = function(id){ return document.getElementById(id); };
+  var areaEl = $("area"), qtotalEl = $("qtotal"), qlistEl = $("qlist"),
+      qwarnEl = $("qwarn"), sheetEl = $("sheetText"), barTotalEl = $("barTotal"),
+      qwonEl = $("qwon"), barWonEl = $("barWon"), barLeadEl = $("barLead"), qtotEl = $("qtot"),
+      resStateEl = $("resState"), resultEl = $("result"),
+      sendBtn = $("btnSend"), sendNoteEl = $("sendNote"),
+      sendEm = $("sendEm"), sendTitle = $("sendTitle"), sendSub = $("sendSub"),
+      quickEl = $("quick"), rulerMark = $("rmark"), toastEl = $("toast");
+
+  function won(n){ return Number(n||0).toLocaleString("ko-KR"); }
+  function area(){ return (S.area === "" || isNaN(S.area) || S.area <= 0) ? 0 : S.area; }
+
+  function svcAmount(key){
+    var p = PRICE[key]; if(!p) return 0;
+    var a = area(); if(a === 0) return 0;
+    return a <= 10 ? p.base : Math.round(a * p.rate);
+  }
+  function designAmount(){
+    var a = area(); if(a === 0) return 0;
+    return a <= 10 ? DESIGN.base : Math.round(a * DESIGN.rate);
+  }
+  function stepAmount(k){
+    var s = STEP[k]; if(!s) return 0;
+    if(s.fixed) return s.fixed;
+    var a = area(); if(a === 0) return 0;
+    return a <= s.limit ? s.base : s.base + Math.round((a - s.limit) * s.over);
+  }
+
+  function lines(){
+    var out = [], a = area();
+    if(S.svc && a > 0){
+      out.push({
+        label: PRICE[S.svc].name,
+        sub: a <= 10 ? "10평 이하 기본가" : won(PRICE[S.svc].rate) + "원/평",
+        amount: svcAmount(S.svc)
+      });
+    }
+    if(S.design && a > 0){
+      out.push({
+        label: "디자인 제안 옵션",
+        sub: a <= 10 ? "10평 이하 기본가" : "+" + won(DESIGN.rate) + "원/평",
+        amount: designAmount()
+      });
+    }
+    var full = S.steps["3"];
+    [1,2,3].forEach(function(k){
+      if(!S.steps[k]) return;
+      if(k < 3 && full){
+        out.push({ label: STEP[k].name, sub:"STEP 3에 포함", amount: 0, included:true });
+        return;
+      }
+      out.push({
+        label: STEP[k].name,
+        sub: k === 3 ? (a <= 20 || a === 0 ? "20평 이하" : "20평 초과 평당 +" + won(STEP[3].over) + "원") : "정액",
+        amount: stepAmount(k)
+      });
+    });
+    return out;
+  }
+
+  function total(){
+    return lines().reduce(function(sum, l){ return sum + (l.included ? 0 : l.amount); }, 0);
+  }
+
+  function setPressed(el, on){ el.classList.toggle("on", on); el.setAttribute("aria-pressed", on ? "true" : "false"); }
+
+  function renderQuote(){
+    var ls = lines(), sum = total();
+
+    if(!ls.length){
+      qlistEl.innerHTML = '<p class="qempty">' + (area() === 0 ? "평수를 입력해 주세요." : "필요한 작업을 고르시면 바로 계산돼요.") + "</p>";
+    } else {
+      qlistEl.innerHTML = ls.map(function(l){
+        return '<div class="qrow"><span class="n">' + l.label + '<i>' + l.sub + "</i></span>" +
+               '<span class="v">' + (l.included ? "포함" : won(l.amount) + "원") + "</span></div>";
+      }).join("");
+    }
+
+    var txt = won(sum);
+    if(sum === 0){
+      qtotEl.style.display = "none";
+      barTotalEl.textContent = area() === 0 ? "평수 입력 필요" : "옵션 선택 전";
+      barWonEl.style.display = "none";
+      barLeadEl.style.display = "none";
+    } else {
+      qtotEl.style.display = "";
+      qwonEl.style.display = "";
+      barWonEl.style.display = "";
+      barLeadEl.style.display = "";
+      if(qtotalEl.textContent !== txt){
+        qtotalEl.textContent = txt;
+        qtotalEl.classList.remove("pop");
+        void qtotalEl.offsetWidth;
+        qtotalEl.classList.add("pop");
+      }
+      barTotalEl.textContent = txt;
+    }
+    qwarnEl.classList.toggle("on", !!(S.steps["3"] && S.svc === "2d"));
+  }
+
+  function pad(n){ return (n < 10 ? "0" : "") + n; }
+  function todayLine(){
+    var d = new Date();
+    return d.getFullYear() + ". " + pad(d.getMonth() + 1) + ". " + pad(d.getDate()) + ".";
+  }
+
+  function summary(){
+    var a = area(), ls = lines(), sum = total();
+    var L = [];
+    L.push("[PlOW Studio 상담 의뢰서]");
+    L.push(todayLine());
+    L.push("");
+    L.push("■ 공간 유형");
+    L.push(S.type ? TYPE[S.type] : "—");
+    L.push("");
+    L.push("■ 평수 / 실측 자료");
+    L.push((a ? a + "평" : "평수 미입력") + " · " + (S.doc ? DOC[S.doc] : "자료 미선택"));
+    L.push("");
+    L.push("■ 필요한 작업");
+    if(!ls.length){
+      L.push("· 상담 후 결정 희망");
+    } else {
+      ls.forEach(function(l){
+        L.push("· " + l.label + (l.included ? " (" + l.sub + ")" : " — " + won(l.amount) + "원"));
+      });
+    }
+    L.push("");
+    L.push("■ 예상 견적");
+    L.push(sum ? "약 " + won(sum) + "원 (최종 견적은 자료 확인 후 확정 안내드려요)" : "자료 확인 후 안내");
+    L.push("");
+    L.push("■ 원하는 공간 무드");
+    L.push(S.moods.length ? S.moods.map(function(m){ return MOOD[m]; }).join(", ") : "—");
+    L.push("");
+    L.push("■ 희망 일정");
+    L.push(S.when || "—");
+    L.push("");
+    L.push("■ 고객 정보");
+    L.push("성함/매장명 · " + (S.name || "—"));
+    L.push("연락처 · " + (S.phone || "—"));
+    if(S.memo) L.push("메모 · " + S.memo);
+    L.push("");
+    L.push("문의 PlOW Studio 조실장");
+    L.push("카카오톡 오픈채팅 open.kakao.com/o/sS0gjr1i");
+    L.push("이메일 plow_@naver.com");
+    return L.join("\n");
+  }
+
+  function renderSheet(){
+    sheetEl.textContent = summary();
+  }
+
+  function renderAll(){ renderQuote(); renderSheet(); }
+
+  /* ---------- section 01 ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll("#types .type"), function(b){
+    b.addEventListener("click", function(){
+      var v = b.getAttribute("data-type");
+      S.type = (S.type === v) ? "" : v;
+      Array.prototype.forEach.call(document.querySelectorAll("#types .type"), function(x){
+        setPressed(x, x.getAttribute("data-type") === S.type);
+      });
+      renderSheet();
+      if(S.type) markProgress();
+    });
+  });
+
+  /* ---------- section 02 ---------- */
+  function syncAreaUI(){
+    var a = area();
+    Array.prototype.forEach.call(quickEl.querySelectorAll(".qb[data-area]"), function(b){
+      b.classList.toggle("on", String(b.getAttribute("data-area")) === String(a));
+    });
+    var pct = Math.max(0, Math.min(100, (a / 40) * 100));
+    rulerMark.style.left = pct + "%";
+    $("rband").style.width = pct + "%";
+  }
+  function readArea(){
+    var raw = areaEl.value.replace(/[^0-9.]/g, "");
+    var n = parseFloat(raw);
+    S.area = (isNaN(n) || n <= 0) ? "" : Math.min(300, n);
+  }
+
+  areaEl.addEventListener("input", function(){
+    var raw = areaEl.value.replace(/[^0-9.]/g, "");
+    if(raw !== areaEl.value){ areaEl.value = raw; }
+    readArea(); syncAreaUI(); renderAll();
+  });
+  areaEl.addEventListener("blur", function(){
+    if(S.area !== "" && Math.round(S.area) !== S.area) { S.area = Math.round(S.area * 10) / 10; }
+    areaEl.value = S.area === "" ? "" : String(S.area);
+    syncAreaUI(); renderAll();
+  });
+  Array.prototype.forEach.call(quickEl.querySelectorAll(".qb[data-area]"), function(b){
+    b.addEventListener("click", function(){
+      areaEl.value = b.getAttribute("data-area");
+      readArea(); syncAreaUI(); renderAll(); markProgress();
+    });
+  });
+  $("qbManual").addEventListener("click", function(){
+    areaEl.value = ""; areaEl.focus(); readArea(); syncAreaUI(); renderAll();
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll("#docs .opt"), function(b){
+    b.addEventListener("click", function(){
+      var v = b.getAttribute("data-doc");
+      S.doc = (S.doc === v) ? "" : v;
+      Array.prototype.forEach.call(document.querySelectorAll("#docs .opt"), function(x){
+        setPressed(x, x.getAttribute("data-doc") === S.doc);
+      });
+      renderSheet(); if(S.doc) markProgress();
+    });
+  });
+
+  /* ---------- section 03 ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll("#services .opt"), function(b){
+    b.addEventListener("click", function(){
+      var v = b.getAttribute("data-svc");
+      S.svc = (S.svc === v) ? "" : v;
+      Array.prototype.forEach.call(document.querySelectorAll("#services .opt"), function(x){
+        setPressed(x, x.getAttribute("data-svc") === S.svc);
+      });
+      renderAll(); if(S.svc) markProgress();
+    });
+  });
+
+  $("design").addEventListener("click", function(){
+    S.design = !S.design;
+    setPressed(this, S.design);
+    renderAll();
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll("#steps .opt"), function(b){
+    b.addEventListener("click", function(){
+      var k = b.getAttribute("data-step");
+      S.steps[k] = !S.steps[k];
+      setPressed(b, S.steps[k]);
+      syncSteps();
+      renderAll(); if(S.steps[k]) markProgress();
+    });
+  });
+
+  function syncSteps(){
+    var full = S.steps["3"];
+    Array.prototype.forEach.call(document.querySelectorAll("#steps .opt"), function(x){
+      var k = x.getAttribute("data-step");
+      var inc = (k === "1" || k === "2") && full && S.steps[k];
+      x.classList.toggle("included", !!inc);
+    });
+  }
+
+  /* ---------- section 04 ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll("#moods .mood"), function(b){
+    b.addEventListener("click", function(){
+      var v = b.getAttribute("data-mood");
+      var i = S.moods.indexOf(v);
+      if(i === -1){ S.moods.push(v); } else { S.moods.splice(i, 1); }
+      setPressed(b, S.moods.indexOf(v) !== -1);
+      renderSheet();
+    });
+  });
+
+  /* ---------- section 05 ---------- */
+  function bindText(id, key, limit){
+    var el = $(id);
+    el.addEventListener("input", function(){
+      S[key] = limit ? el.value.slice(0, limit) : el.value;
+      renderSheet(); if(el.value) markProgress();
+    });
+  }
+  bindText("fWhen", "when", 60);
+  bindText("fName", "name", 40);
+  bindText("fPhone", "phone", 24);
+  bindText("fMemo", "memo", 600);
+
+  /* ---------- progress / state ---------- */
+  function filled(){
+    var n = 0;
+    if(S.type) n++;
+    if(area() > 0 && S.doc) n++;
+    if(lines().length) n++;
+    if(S.moods.length) n++;
+    if(S.phone.trim()) n++;
+    return n;
+  }
+  function markProgress(){
+    var n = filled();
+    if(sent){ resStateEl.textContent = "접수 완료"; resultEl.classList.add("ready"); return; }
+    resStateEl.textContent = n >= 5 ? "완성" : n ? n + "/5 작성" : "작성 중";
+    resultEl.classList.toggle("ready", n >= 5);
+  }
+
+  /* ---------- toast ---------- */
+  var toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add("on");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove("on"); }, 2600);
+  }
+
+  /* ---------- copy ---------- */
+  function legacyCopy(text){
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.cssText = "position:fixed;top:0;left:0;width:1px;height:1px;padding:0;border:0;opacity:0;";
+    document.body.appendChild(ta);
+    var ok = false;
+    try{
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      ok = document.execCommand("copy");
+    }catch(e){ ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function selectSheet(){
+    try{
+      var r = document.createRange();
+      r.selectNodeContents(sheetEl);
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(r);
+    }catch(e){}
+  }
+
+  $("btnCopy").addEventListener("click", function(){
+    var text = summary();
+    if(legacyCopy(text)){
+      toast("복사되었습니다! 오픈채팅방에 붙여넣기 해주세요");
+      markProgress();
+      return;
+    }
+    selectSheet();
+    toast("의뢰서를 길게 눌러 복사해 주세요");
+  });
+
+  /* ---------- auto send (Formsubmit AJAX) ---------- */
+  var SEND_URL = "https://formsubmit.co/ajax/plow_@naver.com";
+  var SEND_TIMEOUT = 15000;
+  var sending = false, sent = false;
+
+  function typeLabel(){ return (S.type && TYPE[S.type]) ? TYPE[S.type] : "공간 유형 미선택"; }
+
+  function sendSubject(){
+    var a = area(), who = (S.name || "").trim();
+    return "[PlOW Studio 상담 의뢰] " + (who || "공간 상담") +
+           " (" + (a ? a + "평" : "평수 미입력") + " · " + typeLabel() + ")";
+  }
+
+  function serviceLines(){
+    var ls = lines();
+    if(!ls.length) return "상담 후 결정 희망";
+    return ls.map(function(l){
+      return "· " + l.label + (l.included ? " (" + l.sub + ")" : " — " + won(l.amount) + "원");
+    }).join("\n");
+  }
+
+  function sendPayload(){
+    var a = area(), sum = total();
+    var d = new Date();
+    return {
+      "_subject": sendSubject(),
+      "_template": "table",
+      "_captcha": "false",
+      "접수일시": d.getFullYear() + ". " + pad(d.getMonth() + 1) + ". " + pad(d.getDate()) + ". " +
+                  pad(d.getHours()) + ":" + pad(d.getMinutes()),
+      "성함/매장명": (S.name || "").trim() || "-",
+      "연락처": (S.phone || "").trim() || "-",
+      "공간 유형": S.type ? TYPE[S.type] : "-",
+      "평수": a ? a + "평" : "-",
+      "실측 자료": S.doc ? DOC[S.doc] : "-",
+      "필요한 작업": serviceLines(),
+      "예상 견적": sum ? "약 " + won(sum) + "원 (부가세 별도 · 최종 견적은 자료 확인 후 확정)" : "자료 확인 후 안내",
+      "원하는 공간 무드": S.moods.length ? S.moods.map(function(m){ return MOOD[m]; }).join(", ") : "-",
+      "희망 일정": (S.when || "").trim() || "-",
+      "참고 메모": (S.memo || "").trim() || "-",
+      "의뢰서 전문": summary()
+    };
+  }
+
+  function note(kind, title, body, alt){
+    sendNoteEl.className = "sendnote on " + kind;
+    sendNoteEl.textContent = "";
+    var b = document.createElement("b");
+    b.textContent = title;
+    sendNoteEl.appendChild(b);
+    sendNoteEl.appendChild(document.createTextNode(body || ""));
+    if(alt){
+      var s = document.createElement("span");
+      s.className = "alt";
+      s.textContent = alt;
+      sendNoteEl.appendChild(s);
+    }
+  }
+
+  function showNote(){
+    try{ sendNoteEl.scrollIntoView({ block:"nearest", behavior:"smooth" }); }catch(e){}
+  }
+
+  function setSending(on){
+    sending = !!on;
+    sendBtn.disabled = !!on;
+    if(on){
+      sendEm.textContent = "";
+      var sp = document.createElement("span");
+      sp.className = "spinner";
+      sendEm.appendChild(sp);
+      sendTitle.textContent = "전송 중...";
+      sendSub.textContent = "잠시만 기다려 주세요";
+    } else {
+      sendEm.textContent = "✉️";
+      sendTitle.textContent = "의뢰서 바로 전송하기";
+      sendSub.textContent = "이메일 자동 접수 · plow_@naver.com";
+    }
+  }
+
+  function sendDone(){
+    setSending(false);
+    sent = true;
+    sendBtn.disabled = true;
+    sendEm.textContent = "✅";
+    sendTitle.textContent = "의뢰서 접수 완료";
+    sendSub.textContent = "확인 후 빠르게 연락드리겠습니다";
+    note("ok", "의뢰서가 정상 접수되었습니다!", " 확인 후 빠르게 연락드리겠습니다.",
+         "보내신 내용은 plow_@naver.com으로 접수됐어요.");
+    resStateEl.textContent = "접수 완료";
+    resultEl.classList.add("ready");
+    toast("의뢰서가 정상 접수되었습니다! 확인 후 빠르게 연락드리겠습니다.");
+    showNote();
+  }
+
+  function sendFail(reason){
+    setSending(false);
+    sendBtn.disabled = false;
+    note("err", "자동 전송에 일시적 문제가 발생했습니다.", " 아래 '의뢰서 복사' 후 오픈채팅으로 보내주세요.",
+         "메일로 보내시려면 plow_@naver.com으로 복사한 의뢰서를 보내 주세요.");
+    toast("자동 전송이 되지 않았어요. 의뢰서를 복사해 오픈채팅으로 보내 주세요");
+    showNote();
+    if(window.console && console.warn){
+      console.warn("[PlOW] 자동 전송 실패:", (reason && reason.message) ? reason.message : reason);
+    }
+  }
+
+  sendBtn.addEventListener("click", function(){
+    if(sending || sendBtn.disabled) return;
+
+    if(!(S.phone || "").trim()){
+      toast("연락처를 먼저 입력해 주세요. 접수 후 바로 연락드릴 수 있어요");
+      var ph = $("fPhone");
+      try{
+        var y = ph.getBoundingClientRect().top + window.pageYOffset - 120;
+        window.scrollTo({ top: y, behavior: "smooth" });
+        setTimeout(function(){ try{ ph.focus(); }catch(e){} }, 300);
+      }catch(e){ try{ ph.focus(); }catch(e2){} }
+      return;
+    }
+
+    if(!window.fetch){
+      sendFail(new Error("fetch unsupported"));
+      return;
+    }
+
+    markProgress();
+    setSending(true);
+    note("sending", "의뢰서를 보내고 있어요.", " 잠시만 기다려 주세요. 버튼을 다시 누르지 않으셔도 됩니다.");
+
+    var ctrl = null;
+    try{ if(window.AbortController) ctrl = new AbortController(); }catch(e){ ctrl = null; }
+    var timer = setTimeout(function(){ if(ctrl){ try{ ctrl.abort(); }catch(e){} } }, SEND_TIMEOUT);
+
+    var opts = {
+      method: "POST",
+      headers: { "Accept": "application/json", "Content-Type": "application/json" },
+      body: JSON.stringify(sendPayload())
+    };
+    if(ctrl) opts.signal = ctrl.signal;
+
+    fetch(SEND_URL, opts).then(function(res){
+      return res.text().then(function(txt){
+        var data = {};
+        try{ data = JSON.parse(txt); }catch(e){ data = {}; }
+        if(String(data.success).toLowerCase() === "true") return data;
+        throw new Error((data && data.message) ? data.message : ("HTTP " + res.status));
+      });
+    }).then(function(){
+      clearTimeout(timer);
+      sendDone();
+    }).catch(function(err){
+      clearTimeout(timer);
+      sendFail(err);
+    });
+  });
+
+  /* ---------- make ---------- */
+  $("btnMake").addEventListener("click", function(){
+    markProgress();
+    var y = resultEl.getBoundingClientRect().top + window.pageYOffset - 16;
+    window.scrollTo({ top: y, behavior: "smooth" });
+    toast(sent ? "의뢰서가 접수되었어요. 확인 후 빠르게 연락드리겠습니다"
+               : "의뢰서가 완성되었어요. 아래 버튼으로 바로 접수해 보세요");
+  });
+
+  /* ---------- init ---------- */
+  readArea();
+  syncAreaUI();
+  renderAll();
+  markProgress();
+})();
+</script>
+</body>
+</html>
