@@ -1059,8 +1059,8 @@ a{color:inherit; text-decoration:none}
     toast("의뢰서를 길게 눌러 복사해 주세요");
   });
 
-  /* ---------- auto send (Formsubmit AJAX) ---------- */
-  var SEND_URL = "https://formsubmit.co/ajax/plow_@naver.com";
+  /* ---------- auto send (Formspree AJAX) ---------- */
+  var SEND_URL = "https://formspree.io/f/xjyrrgyr";
   var SEND_TIMEOUT = 15000;
   var sending = false, sent = false;
 
@@ -1085,8 +1085,6 @@ a{color:inherit; text-decoration:none}
     var d = new Date();
     return {
       "_subject": sendSubject(),
-      "_template": "table",
-      "_captcha": "false",
       "접수일시": d.getFullYear() + ". " + pad(d.getMonth() + 1) + ". " + pad(d.getDate()) + ". " +
                   pad(d.getHours()) + ":" + pad(d.getMinutes()),
       "성함/매장명": (S.name || "").trim() || "-",
@@ -1201,11 +1199,17 @@ a{color:inherit; text-decoration:none}
     if(ctrl) opts.signal = ctrl.signal;
 
     fetch(SEND_URL, opts).then(function(res){
+      if(res.ok) return true;
       return res.text().then(function(txt){
         var data = {};
         try{ data = JSON.parse(txt); }catch(e){ data = {}; }
-        if(String(data.success).toLowerCase() === "true") return data;
-        throw new Error((data && data.message) ? data.message : ("HTTP " + res.status));
+        var msg = "HTTP " + res.status;
+        if(data && data.errors && data.errors.length){
+          msg = data.errors.map(function(e){ return e.message || e.field || ""; }).filter(Boolean).join(", ") || msg;
+        } else if(data && (data.error || data.message)){
+          msg = data.error || data.message;
+        }
+        throw new Error(msg);
       });
     }).then(function(){
       clearTimeout(timer);
